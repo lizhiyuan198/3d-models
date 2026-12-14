@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html data-page-node-id="wOj8eA21wb2ryylVZdzERb" lang="zh-CN">
+<head data-page-node-id="tcSANbfBZdNXL8T7X9x5dz">
+<script data-page-node-id="I1zDYV8DbhZx4meczWqJ1Z" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="QanPypKOgc3k2tJAr4aOPz" charset="UTF-8">
+<meta data-page-node-id="hstiF6o0Li5StjTRQFa7b3" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="ZLBFbYuHw98ScNBvhI9QNF" data-pnid-children="2n1JYZp70g3IAhOemMteig">house-plan-designer — 户型图 → 可交互装修设计器</title>
+<style data-page-node-id="bYY8irXHkFW5jTEwitXYoa" data-pnid-children="YKyyAuI57Tz6zcUOeSuDkl">
+:root{
+  --ink:#1c1f23; --ink2:#4a5058; --ink3:#7a8189;
+  --line:#e3e6ea; --bg:#fbfbfa; --card:#ffffff;
+  --acc:#1f6feb; --acc-soft:#eef4ff;
+  --warn:#b45309; --warn-soft:#fef6e7;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:780px; margin:0 auto; padding:56px 24px 96px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; font-size:.9em}
+code{background:#f1f3f5; padding:1px 5px; border-radius:4px; color:#2b3038}
+
+header{margin-bottom:48px}
+.kicker{
+  display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--acc); background:var(--acc-soft); padding:3px 9px; border-radius:4px;
+  font-weight:500; margin-bottom:18px;
+}
+h1{
+  font-size:34px; line-height:1.3; font-weight:600; margin:0 0 14px;
+  letter-spacing:-.01em;
+}
+h1 .sub{display:block; font-size:19px; font-weight:400; color:var(--ink2); margin-top:10px; letter-spacing:0}
+.lede{font-size:16px; color:var(--ink2); margin:0 0 22px; max-width:62ch}
+.meta{font-size:13px; color:var(--ink3); display:flex; flex-wrap:wrap; gap:6px 18px; padding-top:18px; border-top:1px solid var(--line)}
+.meta a{color:var(--ink2); text-decoration:none; border-bottom:1px solid var(--line)}
+.meta a:hover{color:var(--acc); border-color:var(--acc)}
+
+h2{
+  font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink3); margin:56px 0 20px; padding-bottom:10px; border-bottom:1px solid var(--line);
+}
+h3{font-size:17px; font-weight:600; margin:0 0 8px}
+p{margin:0 0 16px}
+p:last-child{margin-bottom:0}
+
+.pull{
+  border-left:3px solid var(--acc); background:var(--card);
+  padding:18px 22px; border-radius:0 8px 8px 0; margin:0 0 20px;
+  font-size:16px; color:var(--ink);
+}
+.pull b{font-weight:600}
+
+.flow{display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; align-items:center; gap:0; margin:8px 0 8px}
+.step{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 8px; text-align:center}
+.step .n{font-size:11px; color:var(--ink3); letter-spacing:.08em; display:block; margin-bottom:2px}
+.step .t{font-size:14px; font-weight:600; display:block; line-height:1.4}
+.step .d{font-size:12px; color:var(--ink3); display:block; line-height:1.4; margin-top:2px}
+.arw{color:#c3c8ce; font-size:14px; padding:0 6px; user-select:none}
+
+table{width:100%; border-collapse:collapse; font-size:14px; margin:0 0 8px}
+th,td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:12px; font-weight:500; color:var(--ink3); letter-spacing:.04em; background:#f7f8f9}
+td:first-child{font-weight:500; white-space:nowrap; color:var(--ink)}
+td .mono{color:var(--ink2); font-size:12.5px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+
+.cards{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px}
+.card h4{margin:0 0 10px; font-size:14px; font-weight:600}
+.card ul{margin:0; padding-left:0; list-style:none; font-size:13px; color:var(--ink2); line-height:1.65}
+.card li{padding-left:12px; position:relative; margin-bottom:5px}
+.card li::before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:#c3c8ce}
+.card li:last-child{margin-bottom:0}
+
+.nums{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:24px 0}
+.num{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 14px}
+.num b{display:block; font-size:26px; font-weight:600; line-height:1.2; letter-spacing:-.02em}
+.num span{display:block; font-size:12px; color:var(--ink3); margin-top:4px; line-height:1.5}
+
+ol.pits{margin:0; padding:0; list-style:none; counter-reset:pit}
+ol.pits li{
+  counter-increment:pit; position:relative; padding:16px 18px 16px 52px;
+  background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:12px;
+}
+ol.pits li::before{
+  content:counter(pit); position:absolute; left:18px; top:17px;
+  font-size:12px; font-weight:600; color:var(--warn);
+  background:var(--warn-soft); width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+ol.pits h4{margin:0 0 4px; font-size:15px; font-weight:600}
+ol.pits p{margin:0; font-size:14px; color:var(--ink2); line-height:1.7}
+
+footer{margin-top:64px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--ink3)}
+footer a{color:var(--ink2); text-decoration:none; border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--acc); border-color:var(--acc)}
+
+@media (max-width:700px){
+  .wrap{padding:36px 18px 64px}
+  h1{font-size:26px}
+  h1 .sub{font-size:16px}
+  .flow{grid-template-columns:1fr; gap:6px}
+  .arw{transform:rotate(90deg); text-align:center; padding:2px 0}
+  .cards{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  table{font-size:13px}
+  th,td{padding:9px 8px}
+  td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body data-page-node-id="kAabHQvsNkMvMfQC7JBCKk">
+<div data-page-node-id="LBt2CsMmLCmNCnfZQ9ZS1R" class="wrap">
+
+<header data-page-node-id="NmbW7S4Hiu7spu3UnbughA">
+  <span data-page-node-id="giWi4RnaKLRlhY1hWYcQKn" class="kicker"><!--pnid:m3fFkeBHSZ3GNZXGKUrcHT-->Agent Skill 拆解</span>
+  <h1 data-page-node-id="hsYYECfbLb7ZfwCSMAikYK"><!--pnid:BMtvwZXW4rX2ItKxt09G50-->house-plan-designer
+    <span data-page-node-id="whzwRaiJMSkyl545VWUOZc" class="sub"><!--pnid:vDGo6Dia9oePSpLKuRteTj-->把一张户型图或 CAD 图纸，还原成能双击打开的装修设计器</span>
+  </h1>
+  <p data-page-node-id="c49GmGeuLDYBN7nedt5udb" class="lede"><!--pnid:gD5yLhjr8RDelEbcZSpNyo-->它不是"生成一张效果图"，而是复刻一整个设计器软件。所以看图、建墙、摆家具、排水电这套活，最后都压缩成一件事：写准一份 JSON。</p>
+  <div data-page-node-id="uYB4DYTqlqpQrzdS1xqrG8" class="meta">
+    <span data-page-node-id="yX6YwdEuXY2433n2fBA0L0"><!--pnid:AdwAPHk7Wl6ANvsymzV9hR-->来源：<a data-page-node-id="nNmxrjpGov4eF45y5t7KQc" href="https://github.com/ZWD11/house-plan-designer" rel="noopener" target="_blank"><!--pnid:tRLd1RxYaQioLbOMuSgUZL-->github.com/ZWD11/house-plan-designer</a></span>
+    <span data-page-node-id="yP80sSmGI06vuZQX9GOLea"><!--pnid:MoqPrUS1SIIEM4TqLKUWAR-->实战案例：东苑学生餐厅 一层 + 三层</span>
+  </div>
+</header>
+
+<div data-page-node-id="bYVUsMcYc746RmPMyHkfZE" class="pull">
+  <b data-page-node-id="y4gdjNncIGrJSljUaJTiMh"><!--pnid:Fj7Qh1XeXM2oopiknnY7Ss-->核心机制：</b><code data-page-node-id="dZ4KtrSC8dpurKck6zzYB0" data-pnid-children="vbsyu62Cn5NdxMuJoBUpTk">assets/template.html</code><!--pnid:4F4eQxMa80HQBMBrBxDi1h--> 就是这个设计器项目打包出来的完整前端，three.js 已经内联进去。SKILL.md 明确写着「不要改模板」——所以真正要干的活只有一件，写出准确的 <b data-page-node-id="aMnck4cbVaxsuRXtDHS485"><!--pnid:yFkFhf3s8bwe20mxXCkm9M-->HouseSpec</b><!--pnid:4s7FC3288KMmusV20teTcE-->，再由 <code data-page-node-id="4Ht1usRKPmZ6UkFcDB4qIG" data-pnid-children="JZU78G8w0fW3OM90vH91nq">build.py</code><!--pnid:kxgouGbC4cwlt6EYlSbzTx--> 把 JSON 灌进模板，吐出一个 2.4～2.7 MB 的单文件 HTML。
+</div>
+
+<h2 data-page-node-id="libD0N6f2BPIuqGqSgL3zG"><!--pnid:L6U1UOMSCYyhqtDBcq5C7g-->工作流程</h2>
+
+<div data-page-node-id="7gRswpTG1s80qRDX62okpK" class="flow">
+  <div data-page-node-id="JPa9LJXnx5lUEZyZSbtXEh" class="step"><span data-page-node-id="0VOqB1kCJhoz9dOmBsbrJj" class="n"><!--pnid:ubsumw1BQZwEzmuhNhK68S-->01</span><span data-page-node-id="VRinE2sHJJ0DtWah1aGdQO" class="t"><!--pnid:fD5WFjZbwmHksuP8xVZlon-->图纸</span><span data-page-node-id="ypLwsErRe31lHcluBRKa7B" class="d"><!--pnid:debWOCjPzAJGPGQ87mbkjN-->图片 / CAD</span></div>
+  <span data-page-node-id="q9pwJ9LDbSS6PhOlTEbrsF" class="arw"><!--pnid:uxM2nK1X9nw5W2M3i8fTfX-->→</span>
+  <div data-page-node-id="NGjRZJ8zOMSD5gBF3aMTKd" class="step"><span data-page-node-id="BN1gXsIqUExxrt92Sad9s4" class="n"><!--pnid:8kSASJQzY9EN4I4t8hntgd-->02</span><span data-page-node-id="32LJrk1pv2pXaCVc1wVfHj" class="t"><!--pnid:4f7XJmWKTA3HKs89j3qjqv-->写 HouseSpec</span><span data-page-node-id="oggTkplU1NeWrAqI0fCOvN" class="d"><!--pnid:Je99DecqUTPcFh8eKsgucc-->毫米级 JSON</span></div>
+  <span data-page-node-id="4vlNEyKvIWe7Fg8lbsfMDA" class="arw"><!--pnid:BXZKyc5SH2yNTq6EdFzGSZ-->→</span>
+  <div data-page-node-id="pPcFKPlEEh5LUdxrRPEb9A" class="step"><span data-page-node-id="SqoFfhAxIw5aa4j4dxZkdH" class="n"><!--pnid:BYDMDsLVXO0dllZTWO4Pgp-->03</span><span data-page-node-id="XU027V5XIrqq6PLPB9eO8B" class="t"><!--pnid:2ah9tcUzRGBhkRnQRdMZaA-->套模板</span><span data-page-node-id="6OLJFWb9lDA6ue4o9jiD7v" class="d"><!--pnid:94Hm8QQvgsNSHPEhbsdcq5-->build.py 生成</span></div>
+  <span data-page-node-id="Au4vXOrMU054LHx0g3hP2d" class="arw"><!--pnid:UByjjnRf2SzcdKcz7LadAy-->→</span>
+  <div data-page-node-id="sO6dxhjb5SBeNk6qqESqvQ" class="step"><span data-page-node-id="EyyKC1TFPBrHB7HUEtjX5t" class="n"><!--pnid:OT0nJkSvkybOBUpq1b6gBl-->04</span><span data-page-node-id="uDATwgGoZXjoopIIsl7cbb" class="t"><!--pnid:nMrgwPCSUxyoDNW0cbj9b2-->单文件 HTML</span><span data-page-node-id="WskBLQ7zRB4RXCDcGCq67H" class="d"><!--pnid:QVLvVctjiHcrHDZPMAUs33-->双击离线打开</span></div>
+</div>
+
+<p data-page-node-id="lffx2htrwTfoHeRxcWSihq" style="margin-top:20px; font-size:14px; color:var(--ink2)"><!--pnid:5RhBI7RiDTcNN0ESXPJ6R1-->生成的网页本身就是个完整的设计器：2D 平面图、3D 鸟瞰与漫游、家具库、水电点位与管线自动排布、吊顶与铺装图层、报价清单、PDF 施工图。初始户型就是你给的那张图。</p>
+
+<h2 data-page-node-id="L7aurRvR8VYNd8pLa6O13K"><!--pnid:7OwR2Ygqq1dRElaxKqwDJ2-->输入兼容度</h2>
+
+<table data-page-node-id="lhkAZsxZUNr96A5thh2XNY">
+  <thead data-page-node-id="wHCT90t0msw38ZRZaFAroS"><tr data-page-node-id="U1pV50ROUJOqoOhxLJ3gHW"><th data-page-node-id="zSktd6Wz93faCtnaKp1fuV" style="width:34%"><!--pnid:v9qBnjBJVihg42wva83b9H-->输入</th><th data-page-node-id="7Gee6Uc4Uukz204HRA10On"><!--pnid:LMZMSit6CEbpyzfbQ4P4Yx-->走的路线</th></tr></thead>
+  <tbody data-page-node-id="ZWHJfSUsjqrGk9QGPAjDJZ">
+    <tr data-page-node-id="XucYjPTG3mpvlNQ13wHUxb"><td data-page-node-id="nWuaBVLFrBUvJkNlwTmP6C"><!--pnid:zCSuvfBMtLM1UzOhMqiRfB-->位图户型图</td><td data-page-node-id="mnXjuh5n8jS0BTy6MAn7ll"><!--pnid:TwH8LumsrYcYznI9iinGqk-->房产平台图、售楼处图、手绘带尺寸、扫描件、位图 PDF。先 <span data-page-node-id="5U5x4AxPRSPGuGe7YX5tJc" class="mono"><!--pnid:EqlcngyTkfnSfXWy271Mw2-->rectify.py</span><!--pnid:QoVJk8DarqVB3VEkdOwyxC--> 按尺寸链拉正，再 <span data-page-node-id="R7zR9zDo8JPH7bRgg0gCQ0" class="mono"><!--pnid:2qbRYTQV3y0F8JTvmPQ21d-->analyze.py</span><!--pnid:AtvaxbVHRoOgzHoxcLqSXN--> 识别</td></tr>
+    <tr data-page-node-id="J9giNejKCA5ObEhbMhdinZ"><td data-page-node-id="JCq1fvYb9BgdXVrIbVLAtm"><!--pnid:tPWpIYBvmARZnVZsJqITyg-->黑底 CAD 截图</td><td data-page-node-id="TN9r1mg3gTeA822oKuEBVp"><span data-page-node-id="ao73Xyt5Yjd342NBaMkYhm" class="mono"><!--pnid:cdZOGxLNI5jL3idySSJ1tL-->cadshot.py</span><!--pnid:mEXENQ90nGnNMu8LoN5h8i--> 分色 + 自动找轴网定比例，尺寸数字用 <span data-page-node-id="VVDeVEnw7bI5g4f3mxf6cE" class="mono"><!--pnid:PeTzVpHn2RLFnLrVxSO4XC-->dimocr.py</span><!--pnid:ohhFrjpJe1v6ktkpSAHYnJ--> 读</td></tr>
+    <tr data-page-node-id="WHNnaMLIxUlaPmx6jnQPVh"><td data-page-node-id="MVIk1omgdvrSv4Gu6xVZDU"><!--pnid:q4bqT2SkWosnI4AMXRSzN8-->矢量 CAD</td><td data-page-node-id="kk9ah9v26ZYG7tgyySvwf2"><!--pnid:te3OluZFEfV7o4vsSLXfdp-->PDF（<span data-page-node-id="JnhXDbHnc2Xe0O5t1MHF4U" class="mono"><!--pnid:oYV1sZFE9jSG4frlyMC0BF-->get_drawings()</span><!--pnid:8E3lCwoAdIVdsUWt0WrXJB-->）、DXF，尺寸按标注数字精确到 mm</td></tr>
+    <tr data-page-node-id="QVZFhFmnjAjDfvIjyakkr1"><td data-page-node-id="CJ6oeRitSm9ok2BOCCtXAJ"><!--pnid:QQUnJlcQfS2eo3PDFyd1sQ-->DWG</td><td data-page-node-id="UHqj7GdI8eR2qrSfk1gqY4"><b data-page-node-id="pQYOrFAkQoHW3seAwVXfIm" style="color:var(--warn)"><!--pnid:tut1Xu2BcIIytTBXWmxzy7-->不直接吃</b><!--pnid:aFhcBCE250Jf2wlq7EAzzg-->，要求你先转 DXF</td></tr>
+    <tr data-page-node-id="XWHTNdNRIsYoo6yhyI5kjs"><td data-page-node-id="u783ejCRj3Ukns2ZxFKlDU"><!--pnid:YEPfDvaUXhBdfWnLNk0h1B-->多场景</td><td data-page-node-id="tsriXnE6JmHgYmWxRmt7sT"><!--pnid:qf7qUxd3QClD7H7np8dAI9-->普通户型 / 多层复式楼梯 / 写字楼核心筒 / 独栋别墅，各有独立 route 文档</td></tr>
+  </tbody>
+</table>
+
+<h2 data-page-node-id="hiA21j7Tqux8y0AfdKjE0m"><!--pnid:8kRgvldCNjolFgdtcIuRZL-->它自带的东西</h2>
+
+<div data-page-node-id="2LwtJdV9GChxJU95NUDaLb" class="cards">
+  <div data-page-node-id="UHUevz61CeUZgPUTP6nGv8" class="card">
+    <h4 data-page-node-id="ihtYHsmvRsNU33AKL6qWvO"><!--pnid:pq6fFakOdaJnH069WPdjQH-->识别</h4>
+    <ul data-page-node-id="t2txU81Bl5O7B0nUtyYF1F">
+      <li data-page-node-id="2BmHh2tYz0dvNe0EiXUJGL"><!--pnid:qAQTvhMbSLsK24v0L7LiSs-->analyze.py　位图</li>
+      <li data-page-node-id="o3EN70zJHx7078OljHqYGQ"><!--pnid:gDe9ncnhngu3R9DsQuiecA-->cadvec.py　矢量 CAD</li>
+      <li data-page-node-id="NdX2pxoVxugfKlEUUaaV1J"><!--pnid:looo4pIioerqyhle1CG2hP-->cadpair.py　平行线配墙兜底</li>
+      <li data-page-node-id="GHkNiVjRi7B1qBfO1xwcn4"><!--pnid:znqxoCZiD9R4s2aRGThREM-->rectify.py　透视拉正</li>
+      <li data-page-node-id="YocCk2zCWP7BkLxB6aUyCR"><!--pnid:cyXpThJ6WZIkkNrAMB2uAm-->cadsplit.py　一层多图拆分</li>
+    </ul>
+  </div>
+  <div data-page-node-id="9mtR4nWDCJxwaYf6E2d0Rs" class="card">
+    <h4 data-page-node-id="TY8taH9d5lFB8pGocWQTqp"><!--pnid:qWYYi4drgWbYhcuUJGxbjR-->对账</h4>
+    <ul data-page-node-id="oiQTOl8HKPnaNCRgltTpvT">
+      <li data-page-node-id="MktdANWSJIBjpP0bsnByb9"><!--pnid:gzv4kXPAk6kMuFvcIdIL11-->wallaudit.py　正向查墙</li>
+      <li data-page-node-id="k487OBHDJ5xOnUci2CJ2E0"><!--pnid:8LSxx3A3lYdDtshaTsUYFd-->coverage.py　反向查漏墙</li>
+      <li data-page-node-id="WcgxDDkrNllk92yE9EHR7q"><!--pnid:wssJy0D2ym0TuFChmaGfPm-->dims　尺寸链逐刻度</li>
+      <li data-page-node-id="EFqCpr6xkczVByufx53fUQ"><!--pnid:wHFtfB9oOxF9WUaOVytAVx-->doorcheck.py　门开向</li>
+      <li data-page-node-id="eIYwymrYijv0StGG8rVO5h"><!--pnid:CEgNP1Ub8oAVgg6rFbYlKI-->furnoverlay.py　家具叠图</li>
+    </ul>
+  </div>
+  <div data-page-node-id="R3lQf5JWVv5P4711uF5F2f" class="card">
+    <h4 data-page-node-id="hBdXWOlmD5n6dogFJdRdBJ"><!--pnid:bacncq9uJtWuX0n6uqvhqE-->验收</h4>
+    <ul data-page-node-id="NVnjWhDIEufTG6f2Op3tfd">
+      <li data-page-node-id="JNl3SO5X1HU7i6QWvdCAmz"><!--pnid:cc3Vnq90ETQygrqxxOeDRF-->build.py　生成</li>
+      <li data-page-node-id="UcDhTAnxNXS0J3I7MfIBQ3"><!--pnid:qkZG1PpCsPrr7BlfZ2sFrM-->check.mjs　无头自查</li>
+      <li data-page-node-id="u4ikP4hVfEsO63OtxSGCQm"><!--pnid:dTSNGYpKEzkWfj7Wgjrc39-->qa.mjs　全功能验收</li>
+      <li data-page-node-id="CoVO0kD1JMGBX5xiNg2Wkt"><!--pnid:MnNFIErlK1vnxBNskiXtJa-->elecaudit.mjs　水电审计</li>
+      <li data-page-node-id="kTvAUOTo21rEPhxQwESElJ"><!--pnid:5qF6upzVUc5QlMnMrpgvXS-->bench.py　回归基准</li>
+    </ul>
+  </div>
+</div>
+
+<p data-page-node-id="182Pz0jru0uDyFFjaOio1x" style="margin-top:20px; font-size:14px; color:var(--ink2)"><b data-page-node-id="m9DzyvFC7jf3H6q0SwbKkK"><!--pnid:t2JrMJ13MX1Zrpxs7TVRBH-->我觉得最值钱的是中间那组对账脚本。</b><!--pnid:VM4SJHaHS8H8uC26l0Tltq-->别的工具都是"看起来对就行"，它要求墙体反向覆盖率 ≥ 98%——原图上有、模型里没有的墙必须找出来。规矩也很硬：<code data-page-node-id="hVoeSAgmg3WqCx6hSgsVuZ" data-pnid-children="HI6SVb1aJqGZwUgRfYAcNJ">error</code><!--pnid:giLiNAgTXAPAt8HFbhE55D--> 和 <code data-page-node-id="CPpCdVoUuBOjTmpMWxn0Yf" data-pnid-children="V6T7fLOi8FHN3khmwTaujE">warn</code><!--pnid:LcmbTAxhnecQOKQn36zgyi--> 必须清零才能交付，因为用户会把"检查"页的橙色标记当成错误。</p>
+
+<h2 data-page-node-id="SvAwiy90MRYbbxgbdj80ew"><!--pnid:m1ZrxJEK5WQzji4ks1iWw9-->拿东苑食堂实跑一遍</h2>
+
+<p data-page-node-id="FUUhFP4HIguj5KH44t7yGO" style="font-size:14.5px; color:var(--ink2)"><!--pnid:7CwBii6bd8laEeIqSyxViF-->手上是 38 张 DWG。第一步就掉在它的覆盖范围外——它只写了「让用户转 DXF」。所以先用 LibreDWG 转了 DXF（三层那份还被多行 MTEXT 里的裸换行搞坏了结构，手修 6 行才解析得动）。建墙也没用它现成的 <code data-page-node-id="gsrnDunAjx6Bhv44ZNHIbI" data-pnid-children="m3YlgO9ONV6wxOnT0ngLn7">cadvec.py</code><!--pnid:MxSnHe5yfGJKryU5dMmDpG-->：这是装修图，墙散在 <code data-page-node-id="DQ4AaqpkvHjUsMGnMuxekT" data-pnid-children="i0wENfu0EMjNwhju1IYusA">0</code><!--pnid:lgsCYnSIbyluRQp7dDnDSR-->/<code data-page-node-id="e5XnxX89uuPWc5KtjoAnxC" data-pnid-children="k16v1u7QBV5P2mP7qIGkvs">8</code><!--pnid:izKhGHj9HTjsE7qeEvKXfm-->/<code data-page-node-id="mzKUcXwTPwIIje7VcXSxN6" data-pnid-children="Yrl6PblApjvXKQNBkXoeTR">m</code><!--pnid:a09yiqzAqzNcQgHczUCP8e--> 三个图层，家具和设备混在一起，于是照 <code data-page-node-id="Yq3y9N4th4duzfEhwBS4mE" data-pnid-children="X3zyawjzQ5HzR4ZCdD1QbM">cadpair.py</code><!--pnid:WOe3KtqoQA5mYlbIdQQSoj--> 的思路重写了一套。写 HouseSpec 之后就是纯按规范走。</p>
+
+<div data-page-node-id="r2aSaMljf2yhMDtFkPb0oS" class="nums">
+  <div data-page-node-id="oY7DJckitHj09ddeXw9TfI" class="num"><b data-page-node-id="iHQnj6ggHMFFl1c2pwWdHw"><!--pnid:927sgJx7dbbmbbwKA9IiW1-->307</b><span data-page-node-id="PL16jPhrZcynpXG6MiPopD"><!--pnid:iS5ILdtqUKzBclDlFG9ZUz-->面墙　两层合计</span></div>
+  <div data-page-node-id="cgvBFrhDbv8iqpp3kNE4Yl" class="num"><b data-page-node-id="UpwCZpPIoHonao6Q0XhUYp"><!--pnid:uDywt4eCqQ0iwxjLGPYh4R-->66</b><span data-page-node-id="mtmkbjMNuodVV669YcUhOm"><!--pnid:s9945SGUvB4hjqUwX3ZYQZ-->个房间标注</span></div>
+  <div data-page-node-id="Rijkq2cjULTc6KcOHiXVbK" class="num"><b data-page-node-id="2wLFhGAcfjVlwjnhDcKYP1"><!--pnid:wzloCptet0ywxp1VhcOEiN-->1095</b><span data-page-node-id="YK24r0qASthNWzEbuPpZM5"><!--pnid:6VpiKSloZXTMGwBBiCxPZC-->件家具</span></div>
+  <div data-page-node-id="as9zGF6AqFuqssze5R6TuA" class="num"><b data-page-node-id="p8hosQJYJvZVnO3syfjFqe"><!--pnid:t3cF8m1iXLgg1tGc6kQqsS-->0</b><span data-page-node-id="k4RkrBtP0teU2ltEgZxK6N"><!--pnid:y5IF0HuW8MuLcqUGf7WkB8-->个 JS 报错</span></div>
+</div>
+
+<p data-page-node-id="b7bBSRJ9uRm9eDvqBh4z9a" style="font-size:14px; color:var(--ink3)"><!--pnid:umiuKpbpfgJLbPQUUQrlNc-->一层 211 面墙 / 48 个洞口 / 30 个房间 / 722 件家具，<code data-page-node-id="F0rngeKDg38ERQZvRRjudl" data-pnid-children="Fg0CdawqBF4HzTJpsmzhcm">qa.mjs --lite --quick</code><!--pnid:NE48MiYMzQCFRRVXgaaWfH--> 109 项全过。三层 96 面墙 / 62 个洞口 / 36 个房间。两层页面在家用机器上无头渲染，<code data-page-node-id="r5XBZGraaN7wLKNzxW6Nex" data-pnid-children="7pUh77cbAZhA21JkPB4usl">domcontentloaded</code><!--pnid:Vz7dmrODqwLdrA2aZ0dCqY--> 要 285 秒——一千多件家具，得把 check 的超时从默认 180 秒改到 9000 秒才跑得通。</p>
+
+<h2 data-page-node-id="GGRRZjZyIcRQTqIq5UJZ3B"><!--pnid:vN5hE4r3jzWKOmtiaqF7R5-->用之前该知道的</h2>
+
+<ol data-page-node-id="nNSXmMHQrAuTICyl0v3HlX" class="pits">
+  <li data-page-node-id="x4ACuaIVSiJ9lbSZ8BHM44">
+    <h4 data-page-node-id="UsvuRNPCKuiVfq9PaEePLw"><!--pnid:ra59EmvvFaSpJ4IDuhAjxA-->它不懂图纸语义</h4>
+    <p data-page-node-id="B3Q573sliDRw5lrkCfheoL"><!--pnid:Po2EyrDg1TTVx3YUjkwNsr-->三层那 20 多面"300 厚墙"其实是室外疏散楼梯的踏步，平行线配对配出来的；反过来开放式档口本来就没前墙，它会报"房间不封闭"。这类只能人来判断。</p>
+  </li>
+  <li data-page-node-id="0OkJtMehstA2A08qB16tTb">
+    <h4 data-page-node-id="Nb5BrNFgosDbYwQpiFPvDL"><!--pnid:Jjok4SjTMlatQ5ZYnuV1r2-->图层会骗人</h4>
+    <p data-page-node-id="FK3kcBDy7WIF1fhhqS0gRH"><!--pnid:8kciiwxQhINCAStgy0vhJs-->图块内的实体全画在 <code data-page-node-id="FOIcYAFoegKCtr59J0HCkY" data-pnid-children="BieM2p0dsc7uvWuumB4FF2">0</code><!--pnid:RfLWGdCLBWcsPAe76aqlxM--> 层。判断图层必须看 INSERT 自己的层再向下继承，否则厨房设备块会被整块当作家具。这一条让三层的候选从 3884 掉到 693。</p>
+  </li>
+  <li data-page-node-id="pwy4BsKzT1eUIgSXaON6Fg">
+    <h4 data-page-node-id="FgcGxToP7rViSVSd2J7Pt3"><!--pnid:2RfDY0J1niEAJHDk8rFvjC-->「0 error 0 warn」在真实图纸上做不到</h4>
+    <p data-page-node-id="BStJJEdJPXsWDKjkcPUDtT"><!--pnid:FQYSOrrNZVsx2iNObgoHWk-->SKILL.md 自己也承认，改不掉的（原图就这么画）要交付时逐条说明，而不是硬凑。</p>
+  </li>
+  <li data-page-node-id="1XxzAMkuX5XQkYacBqBl0R">
+    <h4 data-page-node-id="HFOBh1vOpJBz8yyIa7oV8k"><!--pnid:kKKV3lJhnSRFfV5RysRDNB-->开工前它会问 5 件事</h4>
+    <p data-page-node-id="ZBrDr9rA3KqrAkMBtBIlEK"><!--pnid:Uy5pN26WblYIojEbDZqfzY-->一比一还原还是补全、公共区做不做、缺的层高怎么估、两张图以谁为准、认不出的符号要列出来。我这次按默认值直接跑了，估的参数写进了页面批注。</p>
+  </li>
+</ol>
+
+<footer data-page-node-id="BCWuvqmu0rW0nUj9SbRRjL">
+  <p data-page-node-id="x66QkZ3kzSRp1Duq1w59RD"><!--pnid:mez78s6CRjyJkAdACMqPZa-->Skill 仓库：<a data-page-node-id="SwnPnFekeHWbi2vyuOmhDU" href="https://github.com/ZWD11/house-plan-designer" rel="noopener" target="_blank"><!--pnid:jP2OVYtaNHsx2yT8eZZLIN-->github.com/ZWD11/house-plan-designer</a><!--pnid:aubsdtjmGC7tdAZfeEjrlt-->　·　实战交付：<code data-page-node-id="p6QQLnrDfYFqDRO6UnSmU7" data-pnid-children="xQn8VjKVxKKj4eWNEFhtsc">东苑食堂-整栋-三维设计器.html</code><!--pnid:268JfLGDd5nOGYXYbScGwo-->（2.7 MB，双击离线可用）</p>
+</footer>
+
+</div>
+</body>
+</html>
