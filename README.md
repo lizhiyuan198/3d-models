@@ -26,7 +26,7 @@ thumbs/               展厅缩略图
 | `models/dongyuan-canteen-f1-3d.html` | 东苑食堂一层 · 3D | 0.9 MB |
 | `models/dongyuan-canteen-f1-3d-model.html` | 东苑食堂一层 · 3D 模型（早期轻量版） | 0.7 MB |
 | `models/tiananmen-gate.html` | 天安门城楼 · 单文件版，约 18 万顶点 | 7.8 MB |
-| `models/nanyang-street-3d.html` | 南阳街 · 三维模型 | 6.9 MB |
+| `models/nanyang-street-3d.html` | 南阳街 · 三维模型，南侧 23 间 / 北侧 24 间共 14 栋三层骑楼，招牌门牌全部建模 | 6.9 MB |
 | `models/dongyuan-canteen-step-top.png` | 东苑食堂 · chili3d STEP 俯视渲染图（PNG，非交互） | 112 KB |
 | `models/house-plan-designer-doc.html` | house-plan-designer 说明文档页（配套资料，非模型） | 23 KB |
 
